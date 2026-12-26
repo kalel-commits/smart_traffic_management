@@ -173,6 +173,6 @@ Defaults, set in `backend/app.py` and `backend/vehicle_detection.py`:
 
 ---
 
-## Licence note
+## Licence
 
-The detection stack is built on [Ultralytics YOLO11](https://github.com/ultralytics/ultralytics), which is AGPL-3.0. Ultralytics treats trained weights as derived works, so `models/emergency_yolo11n.pt` falls under the same terms. That is fine for an open-source project; closed-source commercial use would need an Ultralytics enterprise licence.
+This project is licensed under the [GNU AGPL-3.0](LICENSE). The detection stack is built on [Ultralytics YOLO11](https://github.com/ultralytics/ultralytics), which is AGPL-3.0. Ultralytics treats trained weights as derived works, so `models/emergency_yolo11n.pt` falls under the same terms. That is fine for an open-source project; closed-source commercial use would need an Ultralytics enterprise licence.
