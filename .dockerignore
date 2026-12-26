@@ -1,0 +1,15 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+.pytest_cache
+tests/
+legacy_prototype/
+demo/
+backend/uploads/
+training/
+venv/
+env/
+*.md
+.vscode/
+.idea/

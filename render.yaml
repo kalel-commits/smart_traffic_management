@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: smart-traffic-management
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/status
+    envVars:
+      - key: FLASK_DEBUG
+        value: "false"

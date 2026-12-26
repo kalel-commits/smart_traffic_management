@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads
+backend/uploads/
+uploads/
+
+# Manual verification scratch assets
+manual_test_assets/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model files (too large for git)
+*.pt
+!models/*.pt
+*.weights
+*.cfg
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
+.env.*
+
+# Firebase credentials (contains private keys - NEVER commit!)
+*-firebase-adminsdk-*.json
+*firebase*.json
+firebase-credentials.json
+google-services.json
+
+# Sensitive configuration
+config.json
+secrets.json
+
+
+
+# Training data and runs (downloaded / generated; weights we ship live in models/)
+training/data/
+training/runs/
+training/results/coco_flagged/

@@ -1,0 +1,140 @@
+{
+  "weights": "training\\runs\\emergency\\weights\\best.pt",
+  "threshold": 0.5,
+  "test_box_metrics": {
+    "mAP50": 0.902,
+    "mAP50_95": 0.7003,
+    "precision": 0.9024,
+    "recall": 0.8768,
+    "per_class": {
+      "ambulance": {
+        "precision": 0.951,
+        "recall": 0.9281,
+        "mAP50": 0.9665,
+        "mAP50_95": 0.7593
+      },
+      "fire_truck": {
+        "precision": 0.919,
+        "recall": 0.9097,
+        "mAP50": 0.9517,
+        "mAP50_95": 0.7301
+      },
+      "police": {
+        "precision": 0.8374,
+        "recall": 0.7925,
+        "mAP50": 0.7879,
+        "mAP50_95": 0.6115
+      }
+    }
+  },
+  "val_threshold_sweep": [
+    {
+      "threshold": 0.25,
+      "precision": 0.9811,
+      "recall": 0.9948,
+      "f1": 0.9879
+    },
+    {
+      "threshold": 0.3,
+      "precision": 0.9844,
+      "recall": 0.9913,
+      "f1": 0.9878
+    },
+    {
+      "threshold": 0.35,
+      "precision": 0.9844,
+      "recall": 0.9913,
+      "f1": 0.9878
+    },
+    {
+      "threshold": 0.4,
+      "precision": 0.9895,
+      "recall": 0.986,
+      "f1": 0.9878
+    },
+    {
+      "threshold": 0.45,
+      "precision": 0.9912,
+      "recall": 0.9825,
+      "f1": 0.9869
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.9929,
+      "recall": 0.9738,
+      "f1": 0.9833
+    },
+    {
+      "threshold": 0.55,
+      "precision": 0.9946,
+      "recall": 0.9599,
+      "f1": 0.9769
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.9963,
+      "recall": 0.9511,
+      "f1": 0.9732
+    },
+    {
+      "threshold": 0.65,
+      "precision": 0.9963,
+      "recall": 0.9354,
+      "f1": 0.9649
+    },
+    {
+      "threshold": 0.7,
+      "precision": 0.9961,
+      "recall": 0.8988,
+      "f1": 0.945
+    }
+  ],
+  "test_image_level": {
+    "images": 786,
+    "positives": 418,
+    "trained": {
+      "precision": 0.9878,
+      "recall": 0.9713,
+      "f1": 0.9795,
+      "tp": 406,
+      "fp": 5,
+      "fn": 12,
+      "tn": 363
+    },
+    "hsv": {
+      "precision": 0.4523,
+      "recall": 0.2153,
+      "f1": 0.2917,
+      "tp": 90,
+      "fp": 109,
+      "fn": 328,
+      "tn": 259
+    }
+  },
+  "coco_false_alarms": {
+    "vehicle_images": 764,
+    "skipped_emergency_caption_images": 17,
+    "trained_flagged": 3,
+    "hsv_flagged": 233,
+    "trained_false_alarm_rate": 0.0039,
+    "hsv_false_alarm_rate": 0.305,
+    "trained_flagged_files": [
+      "000000405205.jpg",
+      "000000456394.jpg",
+      "000000572462.jpg"
+    ]
+  },
+  "speed": {
+    "vehicle_yolo11n_cpu_ms": 209.3,
+    "emergency_model_cpu_ms": 152.2,
+    "vehicle_yolo11n_gpu_ms": 30.2,
+    "emergency_model_gpu_ms": 29.8
+  },
+  "v1_no_negatives_coco_false_alarms": {
+    "weights": "training/runs/emergency_v1_no_negatives/weights/best.pt",
+    "vehicle_images": 764,
+    "skipped_emergency_caption_images": 17,
+    "trained_flagged": 234,
+    "trained_false_alarm_rate": 0.3063
+  }
+}

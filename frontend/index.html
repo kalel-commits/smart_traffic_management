@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Traffic Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🚦 Smart Traffic Management System</h1>
+            <p>Configure 4 lanes (uploaded video or live camera/RTSP) to analyze traffic and manage signals</p>
+        </header>
+
+        <!-- Connection status -->
+        <div class="conn-bar" id="conn-bar">
+            <span class="conn-dot" id="conn-dot"></span>
+            <span id="conn-text">Connecting to backend...</span>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Source Configuration Section -->
+            <section class="upload-section" id="upload-section">
+                <h2>Configure 4 Lanes / Approaches</h2>
+                <p class="section-hint">Each lane can use either an uploaded test video or a live camera / RTSP stream. All four must be configured before analysis can start.</p>
+                <div class="upload-grid" id="upload-grid">
+                    <!-- Lane source cards are rendered by app.js -->
+                </div>
+
+                <button class="analyze-btn" id="analyze-btn" disabled>Start Analysis</button>
+            </section>
+
+            <!-- Analysis Results Section -->
+            <section class="results-section" id="results-section" style="display: none;">
+                <h2>Live Traffic Analysis</h2>
+
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="status-label">Status:</span>
+                        <span class="status-value" id="analysis-status">Analyzing...</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Emergency Detected:</span>
+                        <span class="status-value emergency-alert" id="emergency-status" style="display: none;">🚨 YES</span>
+                        <span class="status-value" id="no-emergency">No</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Active Phase:</span>
+                        <span class="status-value" id="controller-phase">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Firebase:</span>
+                        <span class="status-value" id="firebase-status">-</span>
+                    </div>
+                    <button class="reset-btn" id="reset-btn" title="Stop analysis and configure new videos">⟲ Reset</button>
+                </div>
+
+                <!-- Video Grid with Analysis -->
+                <div class="video-analysis-grid" id="video-grid">
+                    <!-- Videos will be dynamically added here -->
+                </div>
+
+                <!-- Traffic Light Control Panel -->
+                <div class="control-panel">
+                    <h3>Traffic Signal Status</h3>
+                    <div class="traffic-lights" id="traffic-lights">
+                        <!-- Traffic lights will be dynamically added -->
+                    </div>
+                </div>
+
+                <!-- Statistics Panel -->
+                <div class="stats-panel">
+                    <h3>Traffic Statistics</h3>
+                    <div class="stats-grid" id="stats-grid">
+                        <!-- Statistics will be dynamically added -->
+                    </div>
+                </div>
+
+                <!-- Charts + Logs -->
+                <div class="charts-logs-section">
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <h3>Vehicle Count Over Time</h3>
+                            <canvas id="vehicle-chart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Traffic Distribution</h3>
+                            <canvas id="traffic-pie-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="logs-container">
+                        <div class="logs-header">
+                            <h3>System Logs</h3>
+                            <button class="clear-logs-btn" id="clear-logs-btn">Clear</button>
+                        </div>
+                        <div class="logs-content" id="system-logs"></div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
