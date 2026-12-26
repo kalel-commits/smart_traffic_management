@@ -2,6 +2,10 @@
 
 Counts vehicles per lane from live video with YOLO11 and runs a four-approach intersection on an adaptive signal state machine, with priority for emergency vehicles.
 
+![Dashboard: four lanes analysed live; an ambulance is detected on Lane 4, Lane 3 goes yellow then all-red, and Lane 4 gets an emergency green](docs/demo.gif)
+
+*Four sample traffic clips running live. The ambulance on Lane 4 is detected by the trained model, Lane 3 goes through yellow and all-red, then Lane 4 gets an emergency green. Sped up slightly.*
+
 ---
 
 ## Features
@@ -117,6 +121,7 @@ smart_traffic_management/
 │   ├── vehicle_detection.py   # YOLO11 result parsing, vehicle-class filtering, smoothing
 │   ├── emergency_detector.py  # HSV light-bar classifier (fallback when no trained model)
 │   └── signal_controller.py   # Signal state machine (GREEN/YELLOW/RED_CLEARANCE/RED)
+├── docs/                      # demo.gif
 ├── frontend/                  # index.html, app.js, styles.css
 ├── models/                    # emergency_yolo11n.pt (trained here)
 ├── training/                  # data download, dataset build, train and evaluate scripts
